@@ -40,7 +40,7 @@ body {
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
-.container { width: min(calc(100% - 64px), var(--content)); margin-inline: auto; }
+.container { width: min(calc(100% - 96px), var(--content)); margin-inline: auto; }
 .section { padding: 96px 0; }
 .section-soft { background: var(--ivory); }
 .section-dark { background: var(--forest-deep); color: var(--white); }
@@ -118,7 +118,7 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
     linear-gradient(90deg, rgba(7,24,16,.92) 0%, rgba(7,24,16,.68) 52%, rgba(7,24,16,.25) 100%),
     url("images/PHOTO-2025-11-27-01-59-04.webp") center 42% / cover no-repeat;
 }
-.hero-inner { width: 100%; padding: 105px 0 88px; }
+.hero-inner { padding: 105px 0 88px; }
 .hero-copy { max-width: 790px; }
 .hero h1 { margin-bottom: 24px; }
 .hero .lead { max-width: 680px; color: #f2f4ef; }
