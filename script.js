@@ -20,12 +20,28 @@ document.querySelectorAll("img").forEach((image) => {
 });
 
 if (navToggle && mainNav) {
+  const aboutLink = mainNav.querySelector('a[href="about.html"]');
+  if (aboutLink && !mainNav.querySelector('a[href="journey.html"]')) {
+    const journeyLink = document.createElement("a");
+    journeyLink.href = "journey.html";
+    journeyLink.textContent = "Our Journey";
+    aboutLink.after(journeyLink);
+  }
+
   const eventsLink = mainNav.querySelector('a[href="events.html"]');
   if (eventsLink) {
     const galleryLink = document.createElement("a");
     galleryLink.href = "gallery.html";
     galleryLink.textContent = "Gallery";
     eventsLink.after(galleryLink);
+  }
+
+  const resourcesLink = mainNav.querySelector('a[href="resources.html"]');
+  if (resourcesLink && !mainNav.querySelector('a[href="books.html"]')) {
+    const booksLink = document.createElement("a");
+    booksLink.href = "books.html";
+    booksLink.textContent = "Books";
+    resourcesLink.after(booksLink);
   }
 
   navToggle.addEventListener("click", () => {
