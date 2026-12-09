@@ -20,6 +20,14 @@ document.querySelectorAll("img").forEach((image) => {
 });
 
 if (navToggle && mainNav) {
+  const eventsLink = mainNav.querySelector('a[href="events.html"]');
+  if (eventsLink) {
+    const galleryLink = document.createElement("a");
+    galleryLink.href = "gallery.html";
+    galleryLink.textContent = "Gallery";
+    eventsLink.after(galleryLink);
+  }
+
   navToggle.addEventListener("click", () => {
     const open = mainNav.classList.toggle("open");
     navToggle.setAttribute("aria-expanded", String(open));
@@ -41,6 +49,52 @@ if (navToggle && mainNav) {
       navToggle.setAttribute("aria-expanded", "false");
     }
   });
+}
+
+const galleryContainer = document.querySelector("[data-gallery]");
+if (galleryContainer) {
+  const galleryStatus = document.querySelector("[data-gallery-status]");
+
+  fetch("gallery-data.json")
+    .then((response) => {
+      if (!response.ok) throw new Error(`Gallery data request failed: ${response.status}`);
+      return response.json();
+    })
+    .then((items) => {
+      items.forEach((item) => {
+        const section = galleryContainer.querySelector(`[data-gallery-category="${item.category}"]`);
+        if (!section) throw new Error(`Missing gallery section: ${item.category}`);
+        let grid = section.querySelector(".gallery-grid");
+        if (!grid) {
+          grid = document.createElement("div");
+          grid.className = "gallery-grid";
+          section.append(grid);
+        }
+
+        const figure = document.createElement("figure");
+        figure.className = `gallery-card${item.category === "Flyers & ministry materials" ? " gallery-card--flyer" : ""}`;
+
+        const image = document.createElement("img");
+        image.src = item.src;
+        image.alt = item.alt;
+        image.loading = "lazy";
+        image.decoding = "async";
+
+        const link = document.createElement("a");
+        link.href = item.src;
+        link.setAttribute("aria-label", `Open full-size image: ${item.alt}`);
+        link.title = item.caption;
+        link.append(image);
+        figure.append(link);
+        grid.append(figure);
+      });
+
+      if (galleryStatus) galleryStatus.textContent = `${items.length} moments and materials from the KKP journey.`;
+    })
+    .catch((error) => {
+      console.error("Unable to load the KKP image gallery.", error);
+      if (galleryStatus) galleryStatus.textContent = "The gallery could not be loaded. Please try again later.";
+    });
 }
 
 document.querySelectorAll("[data-mail-form]").forEach((form) => {
