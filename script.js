@@ -102,6 +102,9 @@ if (galleryContainer) {
         link.title = item.caption;
         link.append(image);
         figure.append(link);
+        const caption = document.createElement("figcaption");
+        caption.textContent = item.caption;
+        figure.append(caption);
         grid.append(figure);
       });
 
