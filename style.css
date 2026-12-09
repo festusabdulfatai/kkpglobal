@@ -265,6 +265,7 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
 .journey-home-total span { color: #d9ded9; }
 .journey-hero h1 { max-width: 1000px; }
 .journey-hero .hero-actions { margin-top: 30px; }
+.journey-opening .two-col { align-items: start; }
 .journey-opening-copy p:not(.eyebrow):not(.lead) { color: var(--grey); }
 .journey-founder { margin: 0; padding: 18px; border: 1px solid var(--line); background: var(--ivory); }
 .journey-founder img { width: 100%; max-height: 480px; object-fit: cover; object-position: 50% 18%; }
