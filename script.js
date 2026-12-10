@@ -4,6 +4,52 @@ const mainNav = document.getElementById("mainNav");
 // Official KKP Global ManTalk Google Form.
 const MANTALK_APPLICATION_URL = "https://forms.gle/RKeYcNDJfCYkiYZ17";
 
+const GIVE_BANK_DETAILS =
+  "Bank: The Co-operative Bank\n" +
+  "Account name: KKP Global Fellowship CIC\n" +
+  "Account number: 67574634\n" +
+  "Sort code: 089299";
+
+async function copyGiveText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+
+  const temporaryInput = document.createElement("textarea");
+  temporaryInput.value = text;
+  temporaryInput.setAttribute("readonly", "");
+  temporaryInput.style.position = "fixed";
+  temporaryInput.style.opacity = "0";
+  document.body.append(temporaryInput);
+  temporaryInput.select();
+  const copied = document.execCommand("copy");
+  temporaryInput.remove();
+  if (!copied) throw new Error("Clipboard copy was not available.");
+}
+
+document.querySelectorAll("[data-copy], [data-copy-all]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const text = button.hasAttribute("data-copy-all")
+      ? GIVE_BANK_DETAILS
+      : button.dataset.copy;
+    const status = button.closest(".give-bank-card, .give-one-off-card")
+      ?.querySelector("[data-copy-status]");
+
+    try {
+      await copyGiveText(text);
+      if (status) status.textContent = "Bank details copied successfully.";
+      const originalText = button.textContent;
+      button.textContent = "Copied";
+      window.setTimeout(() => {
+        button.textContent = originalText;
+      }, 1800);
+    } catch (error) {
+      if (status) status.textContent = "Could not copy automatically. Please select and copy the bank details above.";
+    }
+  });
+});
+
 const mantalkApplication = document.querySelector("[data-mantalk-application]");
 if (mantalkApplication && MANTALK_APPLICATION_URL) {
   mantalkApplication.replaceChildren();
@@ -34,7 +80,30 @@ document.querySelectorAll("img").forEach((image) => {
   if (!image.hasAttribute("decoding")) image.setAttribute("decoding", "async");
 });
 
+document.querySelectorAll(".footer-main").forEach((footerMain) => {
+  if (footerMain.querySelector('a[href="give.html"], a[href="../give.html"]')) return;
+  const connectColumn = footerMain.children[2];
+  const links = connectColumn?.querySelector(".footer-links");
+  if (!links) return;
+  const giveLink = document.createElement("a");
+  giveLink.href = window.location.pathname.includes("/mantalk/")
+    ? "../give.html"
+    : "give.html";
+  giveLink.textContent = "Give";
+  links.append(giveLink);
+});
+
 if (navToggle && mainNav) {
+  const navResourcesLink = mainNav.querySelector('a[href="resources.html"], a[href="../resources.html"]');
+  if (navResourcesLink && !mainNav.querySelector('a[href="give.html"]')) {
+    const giveLink = document.createElement("a");
+    giveLink.href = window.location.pathname.includes("/mantalk/")
+      ? "../give.html"
+      : "give.html";
+    giveLink.textContent = "Give";
+    navResourcesLink.after(giveLink);
+  }
+
   const programmesLink = mainNav.querySelector('a[href="programmes.html"]');
   if (programmesLink && !mainNav.querySelector('a[href="mantalk/"], a[href="./"]')) {
     const mantalkLink = document.createElement("a");
