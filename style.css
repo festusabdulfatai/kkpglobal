@@ -454,9 +454,18 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
 .mantalk-cta .lead { max-width: 780px; margin-inline: auto; }
 .mantalk-registration-note { display: inline-block; margin: 24px 0 18px; padding: 14px 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; background: rgba(255,255,255,.06); color: #e5ebe5; }
 .mantalk-cta [data-mantalk-application]:empty { display: none; }
+.mantalk-cta-grid { display: grid; grid-template-columns: minmax(280px, .72fr) 1.28fr; gap: 64px; align-items: center; }
+.mantalk-poster-link { display: block; max-width: 430px; justify-self: end; overflow: hidden; border: 6px solid var(--gold-pale); border-radius: 18px; background: var(--paper); box-shadow: 0 24px 60px rgba(0,0,0,.28); transition: transform .2s, box-shadow .2s; }
+.mantalk-poster-link:hover { box-shadow: 0 28px 70px rgba(0,0,0,.36); transform: translateY(-4px); }
+.mantalk-poster-link img { width: 100%; height: auto; }
+.mantalk-cta-copy { text-align: left; }
+.mantalk-cta-copy .lead { margin-inline: 0; }
+.mantalk-cta-small { margin: 18px 0 12px; color: #dce3dc; font-size: .82rem; }
 
 @media (max-width: 980px) {
   .main-nav { display: none; position: absolute; top: 82px; left: 0; z-index: 1000; width: 100%; padding: 22px 20px 28px; background: var(--forest-deep); border-top: 1px solid rgba(255,255,255,.1); }
+  .mantalk-cta-grid { grid-template-columns: .8fr 1.2fr; gap: 36px; }
+  .mantalk-poster-link { justify-self: start; }
   .mantalk-home-grid, .mantalk-introduction, .mantalk-two-column { grid-template-columns: 1fr; gap: 30px; }
   .mantalk-home-summary { max-width: 640px; }
   .mantalk-hero-inner { grid-template-columns: 1fr; gap: 36px; }
@@ -505,6 +514,10 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
 
 @media (max-width: 640px) {
   .container { width: min(calc(100% - 24px), var(--content)); }
+  .mantalk-cta-grid { grid-template-columns: 1fr; gap: 34px; }
+  .mantalk-poster-link { width: min(100%, 430px); justify-self: center; }
+  .mantalk-cta-copy { text-align: center; }
+  .mantalk-cta-copy .lead { margin-inline: auto; }
   .mantalk-home-summary { grid-template-columns: 1fr; }
   .mantalk-home-summary > div { min-height: 105px; }
   .mantalk-hero { min-height: 0; }

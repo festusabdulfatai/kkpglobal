@@ -1,9 +1,8 @@
 const navToggle = document.getElementById("navToggle");
 const mainNav = document.getElementById("mainNav");
 
-// Insert the genuine official ManTalk Google Form URL here when KKP supplies it.
-// Leave null until that URL is confirmed: the page will remain without a false application button.
-const MANTALK_APPLICATION_URL = null;
+// Official KKP Global ManTalk Google Form.
+const MANTALK_APPLICATION_URL = "https://forms.gle/RKeYcNDJfCYkiYZ17";
 
 const mantalkApplication = document.querySelector("[data-mantalk-application]");
 if (mantalkApplication && MANTALK_APPLICATION_URL) {
