@@ -358,8 +358,115 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
 .gallery-card--flyer img { padding: 8px; object-fit: contain; }
 .gallery-card figcaption { min-height: 58px; padding: 13px 14px 15px; color: var(--ink-soft); font-size: .78rem; line-height: 1.5; }
 
+.mantalk-home-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 64px; align-items: center; }
+.mantalk-home-grid h2 { margin-bottom: 18px; }
+.mantalk-home-grid .lead { margin-bottom: 14px; }
+.mantalk-home-grid > div:first-child > p:not(.eyebrow):not(.lead) { color: var(--grey); }
+.mantalk-home-grid .button { margin-top: 18px; }
+.mantalk-home-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--line); box-shadow: var(--shadow); }
+.mantalk-home-summary > div { min-height: 150px; display: flex; flex-direction: column; justify-content: center; padding: 20px; background: var(--paper); text-align: center; }
+.mantalk-home-summary strong { color: var(--forest); font-family: var(--display); font-size: 1.7rem; line-height: 1; }
+.mantalk-home-summary span { margin-top: 10px; color: var(--grey); font-size: .78rem; }
+
+.mantalk-hero { min-height: 660px; display: flex; align-items: center; position: relative; overflow: hidden; color: var(--white); background: radial-gradient(circle at 82% 18%, rgba(201,166,74,.22), transparent 25%), linear-gradient(135deg, var(--forest-deep), var(--forest)); }
+.mantalk-hero::after { position: absolute; right: -180px; bottom: -260px; width: 520px; height: 520px; border: 1px solid rgba(234,220,169,.24); border-radius: 50%; box-shadow: 0 0 0 42px rgba(234,220,169,.04), 0 0 0 84px rgba(234,220,169,.025); content: ""; }
+.mantalk-hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: center; padding: 78px 0; }
+.mantalk-hero-copy { max-width: 700px; }
+.mantalk-hero h1 { margin-bottom: 10px; }
+.mantalk-tagline { margin: 0 0 24px; color: var(--gold-pale); font-family: var(--display); font-size: clamp(1.35rem, 2.4vw, 2.05rem); line-height: 1.25; }
+.mantalk-hero .lead { color: #f2f4ef; }
+.mantalk-hero-copy > p:not(.eyebrow):not(.lead):not(.mantalk-tagline):not(.mantalk-core-message) { color: #dce3dc; }
+.mantalk-core-message { margin: 30px 0 0; color: var(--gold-pale); font-size: .82rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.mantalk-hero-image { margin: 0; padding: 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 20px; background: rgba(255,255,255,.06); box-shadow: 0 24px 60px rgba(0,0,0,.22); }
+.mantalk-hero-image img { width: 100%; max-height: 430px; border-radius: 12px; object-fit: cover; }
+.mantalk-hero-image figcaption { padding: 12px 6px 4px; color: #dce3dc; font-size: .78rem; }
+.mantalk-introduction { display: grid; grid-template-columns: .72fr 1.28fr; gap: 70px; align-items: start; }
+.mantalk-introduction h2 { margin-bottom: 0; }
+.mantalk-introduction p:not(.eyebrow):not(.lead) { color: var(--grey); }
+.mantalk-narrow { max-width: 880px; }
+.mantalk-development-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 42px; }
+.mantalk-development-grid article, .mantalk-process article, .mantalk-pillars article { padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+.mantalk-development-grid article > span { color: var(--gold-text); font-family: var(--display); font-size: 2rem; }
+.mantalk-development-grid h3 { margin: 16px 0 10px; font-size: 1.35rem; }
+.mantalk-development-grid p { margin: 0; color: var(--grey); }
+.mantalk-process { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 42px; counter-reset: mantalk-process; }
+.mantalk-process article { position: relative; min-height: 260px; }
+.mantalk-process article > span { display: inline-grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--forest); color: var(--gold-pale); font-family: var(--display); font-size: 1.15rem; }
+.mantalk-process h3 { margin: 20px 0 10px; font-size: 1.18rem; }
+.mantalk-process p { margin: 0; color: var(--grey); font-size: .88rem; }
+.mantalk-duration { margin: 24px 0 0; padding: 16px 18px; border-left: 3px solid var(--gold); background: var(--ivory); }
+.mantalk-curriculum { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 44px; }
+.mantalk-month { display: grid; grid-template-columns: 130px 1fr; min-height: 220px; overflow: hidden; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: rgba(255,255,255,.055); }
+.mantalk-month-date { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 18px 12px; border-right: 1px solid rgba(255,255,255,.12); background: rgba(201,166,74,.09); text-align: center; }
+.mantalk-month-date strong { color: var(--gold-pale); font-family: var(--display); font-size: 2.7rem; line-height: 1; }
+.mantalk-month-date span { margin-top: 10px; color: #f1f4ef; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.mantalk-month > div:last-child { padding: 26px 24px; }
+.mantalk-month h3 { margin-bottom: 12px; color: var(--white); font-size: 1.45rem; }
+.mantalk-month p { color: #dce3dc; font-size: .9rem; }
+.mantalk-key { padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); color: var(--gold-pale) !important; }
+.mantalk-table-wrap { overflow-x: auto; margin-top: 38px; border: 1px solid var(--line); border-radius: 16px; }
+.mantalk-table { width: 100%; border-collapse: collapse; background: var(--paper); }
+.mantalk-table th, .mantalk-table td { padding: 16px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.mantalk-table th { background: var(--forest); color: var(--white); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
+.mantalk-table td { color: var(--ink-soft); }
+.mantalk-table td:first-child { width: 16%; color: var(--forest); font-weight: 800; white-space: nowrap; }
+.mantalk-table tr:last-child td { border-bottom: 0; }
+.mantalk-questions { display: grid; grid-template-columns: .72fr 1.28fr; gap: 42px; margin-top: 28px; padding: 28px; border-left: 3px solid var(--gold); background: var(--ivory); }
+.mantalk-questions h3 { margin: 0; font-size: 1.45rem; }
+.mantalk-questions ol { margin: 0; padding-left: 22px; color: var(--ink-soft); }
+.mantalk-questions li { margin: 8px 0; }
+.mantalk-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 42px; }
+.mantalk-pillars article { min-height: 250px; }
+.mantalk-pillars article > span { display: inline-grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold-text); font-family: var(--display); font-size: 1.25rem; }
+.mantalk-pillars h3 { margin: 20px 0 10px; font-size: 1.25rem; }
+.mantalk-pillars p { margin: 0; color: var(--grey); }
+.mantalk-two-column { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: start; }
+.mantalk-aside { padding: 32px; border: 1px solid var(--line); border-radius: 18px; background: var(--ivory); box-shadow: var(--shadow); }
+.mantalk-aside h3 { font-size: 1.65rem; }
+.mantalk-aside p { color: var(--ink-soft); }
+.mantalk-safeguarding p { margin-bottom: 14px; }
+.mantalk-check-list { display: grid; gap: 10px; margin: 24px 0; padding: 0; list-style: none; }
+.mantalk-check-list li { position: relative; padding-left: 28px; color: var(--ink-soft); }
+.mantalk-check-list li::before { position: absolute; top: 8px; left: 0; width: 10px; height: 10px; border: 2px solid var(--gold-text); border-radius: 50%; content: ""; }
+.mantalk-timeline { position: relative; display: grid; margin-top: 42px; }
+.mantalk-timeline article { display: grid; grid-template-columns: 175px 1fr; gap: 28px; position: relative; min-height: 110px; padding-left: 30px; border-left: 1px solid var(--gold); }
+.mantalk-timeline article::before { position: absolute; top: 4px; left: -6px; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); content: ""; }
+.mantalk-timeline time { color: var(--gold-text); font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.mantalk-timeline h3 { margin-bottom: 8px; font-size: 1.35rem; }
+.mantalk-timeline p { color: var(--grey); }
+.mantalk-stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+.mantalk-stages article { padding: 24px; border-top: 3px solid var(--gold); background: var(--paper); }
+.mantalk-stages span { color: var(--gold-text); font-size: .72rem; font-weight: 800; text-transform: uppercase; }
+.mantalk-stages h3 { margin: 14px 0 8px; font-size: 1.2rem; }
+.mantalk-stages p { margin: 0; color: var(--grey); font-size: .86rem; }
+.mantalk-books { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.mantalk-books article { padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+.mantalk-books h3 { font-size: 1.45rem; }
+.mantalk-faq { max-width: 980px; margin-top: 38px; border-top: 1px solid var(--line); }
+.mantalk-faq details { border-bottom: 1px solid var(--line); }
+.mantalk-faq summary { position: relative; padding: 22px 48px 22px 0; cursor: pointer; font-family: var(--display); font-size: 1.28rem; list-style: none; }
+.mantalk-faq summary::-webkit-details-marker { display: none; }
+.mantalk-faq summary::after { position: absolute; right: 8px; top: 19px; color: var(--gold-text); content: "+"; font-family: var(--body); font-size: 1.5rem; }
+.mantalk-faq details[open] summary::after { content: "−"; }
+.mantalk-faq details p { max-width: 820px; margin: -8px 0 22px; color: var(--grey); }
+.mantalk-cta { text-align: center; }
+.mantalk-cta h2 { margin-bottom: 16px; }
+.mantalk-cta .lead { max-width: 780px; margin-inline: auto; }
+.mantalk-registration-note { display: inline-block; margin: 24px 0 18px; padding: 14px 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; background: rgba(255,255,255,.06); color: #e5ebe5; }
+.mantalk-cta [data-mantalk-application]:empty { display: none; }
+
 @media (max-width: 980px) {
   .main-nav { display: none; position: absolute; top: 82px; left: 0; z-index: 1000; width: 100%; padding: 22px 20px 28px; background: var(--forest-deep); border-top: 1px solid rgba(255,255,255,.1); }
+  .mantalk-home-grid, .mantalk-introduction, .mantalk-two-column { grid-template-columns: 1fr; gap: 30px; }
+  .mantalk-home-summary { max-width: 640px; }
+  .mantalk-hero-inner { grid-template-columns: 1fr; gap: 36px; }
+  .mantalk-hero-copy { max-width: 760px; }
+  .mantalk-hero-image { max-width: 620px; }
+  .mantalk-development-grid { grid-template-columns: repeat(2, 1fr); }
+  .mantalk-process { grid-template-columns: repeat(3, 1fr); }
+  .mantalk-curriculum { grid-template-columns: 1fr; }
+  .mantalk-pillars { grid-template-columns: repeat(2, 1fr); }
+  .mantalk-stages { grid-template-columns: repeat(2, 1fr); }
   .main-nav.open { display: grid; gap: 0; }
   .main-nav a { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
   .main-nav .nav-cta { margin-top: 14px; border: 0; text-align: center; }
@@ -398,6 +505,25 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
 
 @media (max-width: 640px) {
   .container { width: min(calc(100% - 24px), var(--content)); }
+  .mantalk-home-summary { grid-template-columns: 1fr; }
+  .mantalk-home-summary > div { min-height: 105px; }
+  .mantalk-hero { min-height: 0; }
+  .mantalk-hero-inner { padding: 58px 0; }
+  .mantalk-hero h1 { font-size: clamp(3.2rem, 18vw, 5.2rem); }
+  .mantalk-tagline { font-size: 1.28rem; }
+  .mantalk-hero-image { padding: 8px; }
+  .mantalk-hero-image img { max-height: 300px; }
+  .mantalk-development-grid, .mantalk-process, .mantalk-pillars, .mantalk-books, .mantalk-stages { grid-template-columns: 1fr; }
+  .mantalk-process article { min-height: 0; }
+  .mantalk-month { grid-template-columns: 88px 1fr; }
+  .mantalk-month-date strong { font-size: 2.15rem; }
+  .mantalk-month-date span { font-size: .62rem; }
+  .mantalk-month > div:last-child { padding: 20px 16px; }
+  .mantalk-table { min-width: 620px; }
+  .mantalk-questions { grid-template-columns: 1fr; gap: 18px; padding: 22px; }
+  .mantalk-aside { padding: 24px 20px; }
+  .mantalk-timeline article { grid-template-columns: 1fr; gap: 8px; min-height: 0; padding-bottom: 32px; }
+  .mantalk-faq summary { font-size: 1.1rem; }
   .section { padding: 68px 0; }
   .site-header { height: 72px; }
   .main-nav { top: 72px; }

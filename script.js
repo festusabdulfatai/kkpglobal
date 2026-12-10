@@ -1,6 +1,22 @@
 const navToggle = document.getElementById("navToggle");
 const mainNav = document.getElementById("mainNav");
 
+// Insert the genuine official ManTalk Google Form URL here when KKP supplies it.
+// Leave null until that URL is confirmed: the page will remain without a false application button.
+const MANTALK_APPLICATION_URL = null;
+
+const mantalkApplication = document.querySelector("[data-mantalk-application]");
+if (mantalkApplication && MANTALK_APPLICATION_URL) {
+  mantalkApplication.replaceChildren();
+  const applicationLink = document.createElement("a");
+  applicationLink.className = "button";
+  applicationLink.href = MANTALK_APPLICATION_URL;
+  applicationLink.target = "_blank";
+  applicationLink.rel = "noopener noreferrer";
+  applicationLink.textContent = "Apply for ManTalk";
+  mantalkApplication.append(applicationLink);
+}
+
 const skipLink = document.createElement("a");
 skipLink.className = "skip-link";
 skipLink.href = "#main-content";
@@ -20,6 +36,14 @@ document.querySelectorAll("img").forEach((image) => {
 });
 
 if (navToggle && mainNav) {
+  const programmesLink = mainNav.querySelector('a[href="programmes.html"]');
+  if (programmesLink && !mainNav.querySelector('a[href="mantalk/"], a[href="./"]')) {
+    const mantalkLink = document.createElement("a");
+    mantalkLink.href = "mantalk/";
+    mantalkLink.textContent = "ManTalk";
+    programmesLink.after(mantalkLink);
+  }
+
   const aboutLink = mainNav.querySelector('a[href="about.html"]');
   if (aboutLink && !mainNav.querySelector('a[href="journey.html"]')) {
     const journeyLink = document.createElement("a");
