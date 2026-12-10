@@ -558,6 +558,7 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
   .journey-photo-grid { grid-template-columns: 1fr; gap: 10px; }
   .journey-photo-grid img { height: 300px; }
   .journey-home-stats, .impact-grid { grid-template-columns: 1fr 1fr; }
+  .impact-grid { grid-template-columns: 1fr; }
   .book-card, .books-page-grid .book-card { grid-template-columns: 1fr; }
   .book-card > img { height: auto; aspect-ratio: 1; }
   .journey-home-stats > div { min-height: 116px; padding: 14px; }
