@@ -466,6 +466,9 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
 .give-quick-panel p { color: #dce3dc; }
 .give-quick-panel .button { margin-top: 12px; }
 .give-invitation { display: grid; grid-template-columns: .72fr 1.28fr; gap: 70px; align-items: start; }
+.give-invitation-aside { position: sticky; top: 110px; }
+.give-invitation-photo { margin: 24px 0 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--ivory); box-shadow: var(--shadow); }
+.give-invitation-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .give-letter { padding: 32px 36px; border-left: 3px solid var(--gold); border-radius: 0 16px 16px 0; background: var(--ivory); }
 .give-letter p { color: var(--ink-soft); }
 .give-signature { margin-top: 28px; }
@@ -508,11 +511,6 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
 .give-impact-grid h3 { margin: 16px 0 10px; font-size: 1.35rem; }
 .give-impact-grid p { margin: 0; color: var(--grey); }
 .give-general-note { margin: 28px 0 0; padding: 20px 22px; border-left: 3px solid var(--gold); background: var(--paper); color: var(--ink-soft); }
-.give-giving-levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 38px; }
-.give-giving-levels article { min-height: 150px; display: flex; flex-direction: column; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--ivory); text-align: center; }
-.give-giving-levels strong { color: var(--forest); font-family: var(--display); font-size: 2.1rem; }
-.give-giving-levels span { margin-top: 8px; color: var(--grey); font-size: .78rem; }
-.give-giving-annual { margin: 24px 0 0; text-align: center; }
 .give-other-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 38px; }
 .give-other-grid article { min-height: 260px; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
 .give-other-grid h3 { margin: 16px 0 10px; font-size: 1.35rem; }
@@ -544,10 +542,10 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
 
 @media (max-width: 980px) {
   .main-nav { display: none; position: absolute; top: 82px; left: 0; z-index: 1000; width: 100%; padding: 22px 20px 28px; background: var(--forest-deep); border-top: 1px solid rgba(255,255,255,.1); }
+  .give-invitation-aside { position: static; }
   .give-hero-inner, .give-invitation, .give-monthly-grid, .give-bank-layout, .give-one-off, .give-transparency { grid-template-columns: 1fr; gap: 30px; }
   .give-quick-panel { max-width: 620px; }
   .give-impact-grid { grid-template-columns: repeat(2, 1fr); }
-  .give-giving-levels { grid-template-columns: repeat(3, 1fr); }
   .give-other-grid { grid-template-columns: repeat(2, 1fr); }
   .mantalk-cta-grid { grid-template-columns: .8fr 1.2fr; gap: 36px; }
   .mantalk-poster-link { justify-self: start; }
@@ -611,8 +609,7 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
   .give-copy-status { margin-inline: 12px; }
   .give-standing-steps article { grid-template-columns: 52px 1fr; gap: 12px; padding: 20px 16px; }
   .give-standing-steps article > span { width: 42px; height: 42px; }
-  .give-impact-grid, .give-giving-levels, .give-other-grid { grid-template-columns: 1fr; }
-  .give-giving-levels article { min-height: 120px; }
+  .give-impact-grid, .give-other-grid { grid-template-columns: 1fr; }
   .give-other-grid article { min-height: 0; }
   .give-legal-details div { grid-template-columns: 1fr; gap: 4px; }
   .give-faq summary { font-size: 1.1rem; }
